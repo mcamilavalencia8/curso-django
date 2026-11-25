@@ -1,0 +1,5 @@
+Maria Camila Valencia Uribe
+¿Qué ventaja tiene meter un cálculo en una función?»
+R: Cuando guardamos un calculo en una funcion lo podemos usar varias veces sin
+tener que volver a escribirlo, lo unico que necesitaremos en cualquier caso
+es reemplazar los valores.
