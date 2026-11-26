@@ -1,0 +1,3 @@
+Maria Camila Valencia Uribe
+Proyecto VS app
+Un proyecto (miproyecto) contiene la configuración global; una app (catalogo) es un módulo con una sola responsabilidad.
