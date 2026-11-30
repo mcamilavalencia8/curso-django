@@ -9,3 +9,11 @@ class SugerenciaForm(forms.Form):
     widget=forms.Textarea,
     required=False,
 )
+
+#Entregable 2
+class RepasoForm(forms.Form):
+    nombre = forms.CharField(label='Nombre', max_length=80) 
+    comentario = forms.CharField(
+        label= 'Comentario',
+        widget=forms.Textarea
+)

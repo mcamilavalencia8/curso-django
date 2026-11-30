@@ -8,5 +8,6 @@ urlpatterns = [
     path('libros/disponibles/', views.libros_disponibles,
         name='libros_disponibles'),
     path('sugerir/', views.sugerir, name='sugerir'),
-    path('sugerir/gracias/', views.gracias, name='gracias'),    
+    path('sugerir/gracias/', views.gracias, name='gracias'),
+    path('libros/<int:pk>/', views.detalle_libro, name='detalle_libro'),    
 ]
