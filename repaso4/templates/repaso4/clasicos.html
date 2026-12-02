@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Clásicos</h1>
+{% for libro in libros %}
+    <li>{{ libro.titulo }} - {{ libro.anio }}</li>
+{% empty %}
+   <p>No hay libros clásicos.</p>
+{% endfor %}
+{% endblock %}

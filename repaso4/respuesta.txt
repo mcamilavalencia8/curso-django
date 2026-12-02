@@ -1,0 +1,3 @@
+Maria Camila Valencia Uribe
+Base.html evita que tengas que repeir un codigo multiples veces, lo que hace
+es crear una plantilla base que se puede reutilizar.

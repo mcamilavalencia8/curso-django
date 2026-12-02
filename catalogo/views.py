@@ -57,3 +57,11 @@ def detalle_libro(request, pk):
                 {'libro': libro},
 )
     raise Http404('No existe ese libro')
+
+#Vista de la practica 4 entregable
+def clasicos(request):
+    clasicos = []
+    for libro in LIBROS:
+        if libro ['anio'] < 1900:
+            clasicos.append (libro) 
+    return render(request, 'repaso4/clasicos.html', {'libros': clasicos})

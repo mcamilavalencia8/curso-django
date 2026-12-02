@@ -22,4 +22,5 @@ urlpatterns = [
     path('', include('catalogo.urls')),
     path('repaso2/', include('repaso2.urls')),
     path('repaso3/', include('catalogo.urls_repaso3')),
-]
+    path('repaso4/', include('repaso4.urls')),
+                ]

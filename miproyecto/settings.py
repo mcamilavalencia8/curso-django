@@ -33,6 +33,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'repaso2',
     'repaso3',
+    'repaso4',
     'catalogo',
     'django.contrib.admin',
     'django.contrib.auth',
