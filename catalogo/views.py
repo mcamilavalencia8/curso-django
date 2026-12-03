@@ -1,15 +1,19 @@
-from django.shortcuts import redirect, render
-# Create your views here.
-from django.http import Http404, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.http import HttpResponse
 from .datos import LIBROS
-from .forms import SugerenciaForm, RepasoForm
-#La vista de la portada
+from .forms import SugerenciaForm
+from .models import Libro
+
+#La vista inicio de la portada
 def inicio(request):
-    return render(request, 'catalogo/inicio.html', {'libros': LIBROS})
+    libros = Libro.objects.all()
+    return render(request, 'catalogo/inicio.html', {'libros': libros})
+
 #Vista del catalogo/ recorre la lista con bucle for y arma una lista de titulos/ se reemplaza en la practica 4
 def lista_libros(request):
-    return render(request, 'catalogo/lista_libros.html', {'libros': LIBROS})
-#Reto adicional Tarea 7
+    libros = Libro.objects.all()
+    return render(request, 'catalogo/lista_libros.html', {'libros': libros})
+
 def libros_disponibles(request):
     texto = "<h1>Libros disponibles</h1><ul>"
     for libro in LIBROS:
@@ -49,14 +53,12 @@ def gracias_repaso(request):
 
 #Vista de la practica 4 punto 4
 def detalle_libro(request, pk):
-    for libro in LIBROS:
-        if libro['id'] == pk:
-            return render(
-                request,
-                'catalogo/detalle_libro.html',
-                {'libro': libro},
+    libro = get_object_or_404(Libro, pk=pk)
+    return render(
+        request,
+        'catalogo/detalle_libro.html',
+        {'libro': libro},
 )
-    raise Http404('No existe ese libro')
 
 #Vista de la practica 4 entregable
 def clasicos(request):
@@ -65,3 +67,7 @@ def clasicos(request):
         if libro ['anio'] < 1900:
             clasicos.append (libro) 
     return render(request, 'repaso4/clasicos.html', {'libros': clasicos})
+
+#Vista practica 5
+def calculadora (request):
+    return render (request, 'repaso5/calculadora.html')

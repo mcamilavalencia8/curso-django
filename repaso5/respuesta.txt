@@ -1,0 +1,6 @@
+Maria Camila Valencia Uribe
+¿Qué diferencia hay entre el código del servidor y el del
+navegador?
+La diferencia es que el codigo del nevaegsdor se ejecuta
+desde el navegador de la persona que visite la pagina web 
+y el codigo del servidor se ejecuta en el ordenador, no en el navegador.
