@@ -1,0 +1,2 @@
+Maria Camila Valencia Uribe
+Una migracion sirve para traslardar los cambios que yo haga en los modelos a la base de datos.

@@ -1,5 +1,6 @@
+import time
 from django.shortcuts import get_object_or_404, redirect, render
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from .datos import LIBROS
 from .forms import SugerenciaForm
 from .models import Libro
@@ -71,3 +72,18 @@ def clasicos(request):
 #Vista practica 5
 def calculadora (request):
     return render (request, 'repaso5/calculadora.html')
+
+#Practica 7
+def api_libros(request):
+    time.sleep(2)
+    q = request.GET.get('q', '')
+    libros = Libro.objects.filter(titulo__icontains=q)
+    datos = []
+    for libro in libros:
+        datos.append({
+            'id': libro.id,
+            'titulo': libro.titulo,
+            'anio': libro.anio,
+            'precio': float(libro.precio),
+})
+    return JsonResponse({'libros': datos})
