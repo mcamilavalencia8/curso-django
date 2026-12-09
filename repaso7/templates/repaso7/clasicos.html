@@ -1,0 +1,31 @@
+
+{% extends 'base.html' %}
+
+{% block contenido %}
+    <h1>Libros clásicos</h1>
+
+    <button id="cargar">Cargar clásicos</button>
+
+    <div id="resultado"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+    $('#cargar').click(function () {
+        $('#resultado').text('Cargando…');
+
+        $.getJSON('/repaso7/api/clasicos/', function (datos) {
+            const lista = $('<ul>');
+
+            $.each(datos.libros, function (i, libro) {
+                lista.append(
+                    $('<li>').text(libro.id + ' - ' + libro.titulo)
+                );
+            });
+
+            $('#resultado').html(lista);
+        }).fail(function () {
+            $('#resultado').text('Error al cargar los libros.');
+        });
+    });
+</script>
+{% endblock %}
