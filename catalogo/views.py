@@ -3,7 +3,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.http import HttpResponse, JsonResponse
 from .datos import LIBROS
 from .forms import SugerenciaForm
-from .models import Libro
+from .models import Autor, Libro
 
 #La vista inicio de la portada
 def inicio(request):
@@ -88,3 +88,19 @@ def api_libros(request):
             'precio': float(libro.precio),
 })
     return JsonResponse({'libros': datos})
+
+#PRACTICA 10
+def lista_autores(request):
+    autores = Autor.objects.all()
+    return render(
+        request,
+        'catalogo/autores.html',
+        {'autores': autores},
+)
+def detalle_autor(request, pk):
+    autor = get_object_or_404(Autor, pk=pk)
+    return render(
+        request,
+        'catalogo/detalle_autor.html',
+        {'autor': autor},
+)

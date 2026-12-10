@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'repaso5',
     'repaso6',
     'repaso7',
+    'repaso8',
     'catalogo',
     'django.contrib.admin',
     'django.contrib.auth',
