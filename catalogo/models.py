@@ -13,6 +13,15 @@ class Autor(models.Model):
         return self.nombre
 
 #Practica 10
+class Genero(models.Model):
+    nombre = models.CharField(max_length=50, unique=True)
+    class Meta:
+        verbose_name_plural = 'géneros'
+    def __str__(self):
+        return self.nombre
+
+
+#Practica 09
 class Libro(models.Model):
     titulo = models.CharField(max_length=200)
     anio = models.PositiveIntegerField()
@@ -25,6 +34,11 @@ class Libro(models.Model):
         null=True,
         blank=True,
         related_name='libros',
+    )
+    generos = models.ManyToManyField(
+            Genero,
+            blank=True,
+            related_name='libros',
     )
     def __str__(self):
         return self.titulo

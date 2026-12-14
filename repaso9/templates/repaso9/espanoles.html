@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Autores españoles</h1>
+
+{% for autor in autores %}
+    <h2>{{ autor.nombre }}</h2>
+    <ul>
+    {% for libro in autor.libros.all %}
+        <li>{{ libro.titulo }} - {{ libro.año }}</li>
+    {% empty %}
+        <li>Este autor no tiene libros.</li>
+    {% endfor %}
+    </ul>
+{% endfor %}
+{% endblock %}

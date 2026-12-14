@@ -1,0 +1,2 @@
+Maria Camila Valencia
+related_name sirve para definir un nombre que luego puedes usar en otros codigos.

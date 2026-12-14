@@ -15,16 +15,25 @@
         <a href="{% url 'detalle_libro' libro.id %}">{{ libro.titulo }}</a>
         {% if libro.autor %}
             de
-            <a href="{% url 'detalle_autor' libro.autor.pk %}.">
+            <a href="{% url 'detalle_autor' libro.autor.pk %}">
                 {{ libro.autor.nombre }}
             </a>
         {% endif %}
-            — 
         {% if libro.disponible %}
             <span>Disponible</span>
         {% else %}
             <span class="agotado">Agotado</span>
         {% endif %}
+        <br>
+        <small>
+            {% for genero in libro.generos.all %}
+                {% if not forloop.first %}·{% endif %}
+                <a href="{% url 'detalle_genero' genero.pk %}">
+                    {{ genero.nombre }}
+                </a>
+            {% endfor %}
+        </small>
+       
     </li>
 {% empty %}
     <li>No hay libros en el catálogo.</li>

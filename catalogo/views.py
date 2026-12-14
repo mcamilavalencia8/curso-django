@@ -3,7 +3,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.http import HttpResponse, JsonResponse
 from .datos import LIBROS
 from .forms import SugerenciaForm
-from .models import Autor, Libro
+from .models import Autor, Genero, Libro
 
 #La vista inicio de la portada
 def inicio(request):
@@ -12,7 +12,8 @@ def inicio(request):
 
 #Vista del catalogo/ recorre la lista con bucle for y arma una lista de titulos/ se reemplaza en la practica 4
 def lista_libros(request):
-    libros = Libro.objects.all()
+    libros = Libro.objects.select_related('autor')
+    libros = libros.prefetch_related('generos')
     return render(request, 'catalogo/lista_libros.html', {'libros': libros})
 
 def libros_disponibles(request):
@@ -89,7 +90,7 @@ def api_libros(request):
 })
     return JsonResponse({'libros': datos})
 
-#PRACTICA 10
+#PRACTICA 09
 def lista_autores(request):
     autores = Autor.objects.all()
     return render(
@@ -104,3 +105,12 @@ def detalle_autor(request, pk):
         'catalogo/detalle_autor.html',
         {'autor': autor},
 )
+
+#Practica 10
+def detalle_genero(request, pk):
+    genero = get_object_or_404(Genero, pk=pk)
+    return render(
+        request,
+        'catalogo/detalle_genero.html',
+        {'genero': genero},
+    )

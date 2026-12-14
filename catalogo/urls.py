@@ -15,4 +15,6 @@ urlpatterns = [
     path('libros/<int:pk>/', views.detalle_libro, name='detalle_libro'), 
     path('repaso4/clasicos/', views.clasicos, name='clasicos'),   
     path('calculadora/', views.calculadora, name='calculadora'),
+    path('generos/<int:pk>/', views.detalle_genero, name='detalle_genero'),
+
 ]
