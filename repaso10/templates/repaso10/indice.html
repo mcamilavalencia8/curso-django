@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<h1>Índice de géneros</h1>
+
+<ul>
+    {% for genero in generos %}
+        <li>{{ genero.nombre }}: {{ genero.libros.count }} libros</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

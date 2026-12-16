@@ -1,9 +1,11 @@
+from django.contrib.auth.decorators import login_required
 import time
 from django.shortcuts import get_object_or_404, redirect, render
 from django.http import HttpResponse, JsonResponse
 from .datos import LIBROS
 from .forms import SugerenciaForm
-from .models import Autor, Genero, Libro
+from .models import Autor, Genero, Libro, Sugerencia
+from django.contrib.auth.forms import UserCreationForm
 
 #La vista inicio de la portada
 def inicio(request):
@@ -114,3 +116,24 @@ def detalle_genero(request, pk):
         'catalogo/detalle_genero.html',
         {'genero': genero},
     )
+
+#Practica 11
+@login_required
+def lista_sugerencias(request):
+        sugerencias = Sugerencia.objects.order_by('-fecha')
+        return render(
+            request,
+            'catalogo/sugerencias.html',
+            {'sugerencias': sugerencias},
+        )
+
+#Practica11
+def crear_cuenta(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+    return render(request, 'catalogo/crear_cuenta.html', {'form': form})

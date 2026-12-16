@@ -1,0 +1,2 @@
+Maria Camila Valencia Uribe
+El problema N+1 ocurre cuanod quieres hacer una consulta para obteenr una lista de resultados y Django hace consultas adicionales para obtener esa info,e ntonces entre mas filas, mas consultas.
