@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'repaso8',
     'repaso9',
     'repaso10',
+    'repaso11',
     'catalogo',
     'django.contrib.admin',
     'django.contrib.auth',
@@ -134,3 +135,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'inicio'
 LOGOUT_REDIRECT_URL = 'inicio'
+#Practica 12
+SESSION_COOKIE_AGE = 1209600

@@ -2,6 +2,7 @@ from django.contrib.auth.decorators import login_required
 import time
 from django.shortcuts import get_object_or_404, redirect, render
 from django.http import HttpResponse, JsonResponse
+from django.views.decorators.http import require_POST
 from .datos import LIBROS
 from .forms import SugerenciaForm
 from .models import Autor, Genero, Libro, Sugerencia
@@ -10,7 +11,13 @@ from django.contrib.auth.forms import UserCreationForm
 #La vista inicio de la portada
 def inicio(request):
     libros = Libro.objects.all()
-    return render(request, 'catalogo/inicio.html', {'libros': libros})
+    vistos = []
+    for pk in reversed(request.session.get('vistos', [])):
+        libro = Libro.objects.filter(pk=pk).first()
+        if libro:
+            vistos.append(libro)
+    contexto = {'libros': libros, 'vistos': vistos}
+    return render(request, 'catalogo/inicio.html', contexto)
 
 #Vista del catalogo/ recorre la lista con bucle for y arma una lista de titulos/ se reemplaza en la practica 4
 def lista_libros(request):
@@ -59,6 +66,15 @@ def gracias_repaso(request):
 #Vista de la practica 4 punto 4
 def detalle_libro(request, pk):
     libro = get_object_or_404(Libro, pk=pk)
+    fichas = request.session.get('fichas_vistas', 0)
+    request.session['fichas_vistas'] = fichas + 1
+
+    vistos = request.session.get('vistos', [])
+    if libro.pk in vistos:
+        vistos.remove(libro.pk)
+    vistos.append(libro.pk)
+    vistos = vistos[-5:]
+    request.session['vistos'] = vistos
     return render(
         request,
         'catalogo/detalle_libro.html',
@@ -137,3 +153,15 @@ def crear_cuenta(request):
     else:
         form = UserCreationForm()
     return render(request, 'catalogo/crear_cuenta.html', {'form': form})
+   
+    #Practica 12
+@require_POST
+def borrar_vistos(request):
+    request.session.pop('vistos', None)
+    return redirect('inicio')
+
+ #Practica 12/ tema oscuro o claro
+def cambiar_tema(request, tema):
+    if tema in ('claro', 'oscuro'):
+        request.session['tema'] = tema
+    return redirect('inicio')
