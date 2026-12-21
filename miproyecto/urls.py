@@ -37,6 +37,7 @@ urlpatterns = [
     path('repaso9/', include('repaso9.urls')),
     path('repaso10/', include('repaso10.urls')),
     path('repaso11/', include('repaso11.urls')),
+    path('repaso12/', include('repaso12.urls')),
 
 ]
 #PRACTICA 11

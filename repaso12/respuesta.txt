@@ -1,0 +1,2 @@
+Maria Camila Valencia Uribe
+Los datos se guardan en els evidor, y las cookies lo que haces es ientificar la sesion y asi cuando vuelvas a entrar ya te reconoce.

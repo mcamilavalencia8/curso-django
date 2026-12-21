@@ -14,3 +14,6 @@ from django.core.asgi import get_asgi_application
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'miproyecto.settings')
 
 application = get_asgi_application()
+SECRET_KEY= 
+DEBUG=True
+ALLOWED_HOSTS=127.0.0.1,localhost
