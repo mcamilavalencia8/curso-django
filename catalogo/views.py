@@ -21,7 +21,8 @@ def inicio(request):
 
 #Vista del catalogo/ recorre la lista con bucle for y arma una lista de titulos/ se reemplaza en la practica 4
 def lista_libros(request):
-    return HttpResponse("La vista del catálogo funciona correctamente")
+    libros = Libro.objects.all()
+    return HttpResponse(f"Libros encontrados: {libros.count()}")
 
 def libros_disponibles(request):
     texto = "<h1>Libros disponibles</h1><ul>"
