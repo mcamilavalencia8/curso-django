@@ -31,6 +31,9 @@ ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "").split(",")
 
 ALLOWED_HOSTS += ["127.0.0.1", "localhost"]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://curso-django-t1sx.onrender.com",
+]
 RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_HOST:
     ALLOWED_HOSTS.append(RENDER_HOST)
