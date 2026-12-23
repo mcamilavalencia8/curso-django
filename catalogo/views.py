@@ -21,7 +21,7 @@ def inicio(request):
 
 #Vista del catalogo/ recorre la lista con bucle for y arma una lista de titulos/ se reemplaza en la practica 4
 def lista_libros(request):
-    libros = Libro.objects.all()
+    libros = Libro.objects.select_related('autor')
     return HttpResponse(f"Libros encontrados: {libros.count()}")
 
 def libros_disponibles(request):
