@@ -21,9 +21,7 @@ def inicio(request):
 
 #Vista del catalogo/ recorre la lista con bucle for y arma una lista de titulos/ se reemplaza en la practica 4
 def lista_libros(request):
-    libros = Libro.objects.select_related('autor')
-    libros = libros.prefetch_related('generos')
-    return render(request, 'catalogo/lista_libros.html', {'libros': libros})
+    return HttpResponse("La vista del catálogo funciona correctamente")
 
 def libros_disponibles(request):
     texto = "<h1>Libros disponibles</h1><ul>"
